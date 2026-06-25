@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Signup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* Background */
+body{
+    background:url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f") no-repeat center center/cover;
+    height:100vh;
+}
+
+/* Overlay */
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    top:0;
+    left:0;
+}
+
+/* Navbar */
+.navbar{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00c6ff;
+}
+
+/* Signup Container */
+.signup-container{
+    position:relative;
+    z-index:2;
+    height:calc(100vh - 70px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Signup Box */
+.signup-box{
+    width:400px;
+    padding:30px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    color:white;
+    text-align:center;
+}
+
+.signup-box h2{
+    margin-bottom:20px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Messages */
+.message{
+    margin-top:10px;
+    font-size:14px;
+}
+
+.strength{
+    margin-top:5px;
+    font-size:13px;
+}
+
+/* Links */
+.signup-box a{
+    color:#00c6ff;
+    text-decoration:none;
+}
+
+.signup-box a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">📚 Library System</div>
+
+    <div class="nav-links">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+    </div>
+</div>
+
+<!-- Signup Form -->
+<div class="signup-container">
+
+    <div class="signup-box">
+
+        <h2>📚 Library Signup</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+
+        <input type="email" id="email" placeholder="Email Address">
+
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            onkeyup="checkStrength()"
+        >
+
+        <p class="strength" id="strength"></p>
+
+        <button onclick="signup()">
+            Create Account
+        </button>
+
+        <p class="message" id="msg"></p>
+
+        <p style="margin-top:15px;">
+            Already have an account?
+            <a href="login.html">Login Here</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Already logged in?
+if(localStorage.getItem("loggedInUser")){
+    window.location.href = "books.html";
+}
+
+// Enter key support
+document.addEventListener("keypress", function(event){
+    if(event.key === "Enter"){
+        signup();
+    }
+});
+
+// Password strength
+function checkStrength(){
+
+    let pass =
+        document.getElementById("password").value;
+
+    let strength =
+        document.getElementById("strength");
+
+    if(pass.length < 4){
+
+        strength.style.color = "red";
+        strength.innerText = "❌ Weak Password";
+
+    }else if(pass.length < 8){
+
+        strength.style.color = "orange";
+        strength.innerText = "⚠ Medium Password";
+
+    }else{
+
+        strength.style.color = "lightgreen";
+        strength.innerText = "✅ Strong Password";
+    }
+}
+
+// Signup
+function signup(){
+
+    let name =
+        document.getElementById("name").value.trim();
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    let phone =
+        document.getElementById("phone").value.trim();
+
+    let password =
+        document.getElementById("password").value.trim();
+
+    let msg =
+        document.getElementById("msg");
+
+    if(name === "" ||
+       email === "" ||
+       phone === "" ||
+       password === ""){
+
+        msg.style.color = "red";
+        msg.innerText =
+            "⚠ Please fill all fields!";
+        return;
+    }
+
+    if(!email.includes("@")){
+
+        msg.style.color = "red";
+        msg.innerText =
+            "⚠ Enter a valid email!";
+        return;
+    }
+
+    if(phone.length !== 10 || isNaN(phone)){
+
+        msg.style.color = "red";
+        msg.innerText =
+            "⚠ Enter a valid 10-digit phone number!";
+        return;
+    }
+
+    if(password.length < 6){
+
+        msg.style.color = "red";
+        msg.innerText =
+            "⚠ Password must be at least 6 characters!";
+        return;
+    }
+
+    // Save User Data
+    localStorage.setItem("username", name);
+    localStorage.setItem("email", email);
+    localStorage.setItem("phone", phone);
+    localStorage.setItem("password", password);
+
+    msg.style.color = "lightgreen";
+    msg.innerText =
+        "✅ Account created successfully! Redirecting...";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

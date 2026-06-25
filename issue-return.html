@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue / Return Books</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* Background */
+body{
+    background:url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f") no-repeat center center/cover;
+    min-height:100vh;
+    color:white;
+}
+
+/* Overlay */
+.overlay{
+    background:rgba(0,0,0,0.75);
+    min-height:100vh;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00c6ff;
+}
+
+/* Welcome */
+.welcome{
+    text-align:center;
+    padding:20px;
+}
+
+/* Container */
+.container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.return-btn{
+    width:auto;
+    background:linear-gradient(to right,#ff416c,#ff4b2b);
+    padding:8px 12px;
+}
+
+/* Book List */
+.list{
+    margin-top:10px;
+}
+
+.item{
+    background:rgba(255,255,255,0.15);
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+#msg{
+    margin-top:10px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- Navbar -->
+<div class="navbar">
+
+    <div class="logo">
+        📚 Library System
+    </div>
+
+    <div class="nav-links">
+        <a href="books.html">Books</a>
+        <a href="issue-return.html">Issue/Return</a>
+        <a href="profile.html">Profile</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+</div>
+
+<!-- Welcome -->
+<div class="welcome">
+    <h1>Issue & Return Books</h1>
+    <p id="welcomeUser"></p>
+</div>
+
+<!-- Content -->
+<div class="container">
+
+    <!-- Issue Book -->
+    <div class="card">
+
+        <h2>📖 Issue Book</h2>
+
+        <input
+            type="text"
+            id="bookName"
+            placeholder="Book Name"
+        >
+
+        <input
+            type="text"
+            id="author"
+            placeholder="Author Name"
+        >
+
+        <button onclick="issueBook()">
+            Issue Book
+        </button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <!-- Issued Books -->
+    <div class="card">
+
+        <h2>📋 My Issued Books</h2>
+
+        <div
+            class="list"
+            id="bookList">
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// Login Protection
+let user =
+    localStorage.getItem("loggedInUser");
+
+if(!user){
+    alert("Please login first!");
+    window.location.href="login.html";
+}
+
+// Welcome User
+document.getElementById("welcomeUser").innerText =
+    "Welcome, " + user + " 👋";
+
+// Load Books
+let books =
+JSON.parse(localStorage.getItem("issuedBooks"))
+|| [];
+
+// Issue Book
+function issueBook(){
+
+    let book =
+    document.getElementById("bookName").value.trim();
+
+    let author =
+    document.getElementById("author").value.trim();
+
+    let msg =
+    document.getElementById("msg");
+
+    if(book==="" || author===""){
+
+        msg.style.color="red";
+        msg.innerText=
+        "⚠ Please fill all fields!";
+        return;
+    }
+
+    books.push({
+        id:Date.now(),
+        user:user,
+        book:book,
+        author:author
+    });
+
+    localStorage.setItem(
+        "issuedBooks",
+        JSON.stringify(books)
+    );
+
+    msg.style.color="lightgreen";
+    msg.innerText=
+    "✅ Book issued successfully!";
+
+    document.getElementById("bookName").value="";
+    document.getElementById("author").value="";
+
+    displayBooks();
+}
+
+// Display Books
+function displayBooks(){
+
+    let list =
+    document.getElementById("bookList");
+
+    list.innerHTML="";
+
+    let userBooks =
+    books.filter(
+        b => b.user === user
+    );
+
+    if(userBooks.length===0){
+
+        list.innerHTML=
+        "<p>No books issued yet.</p>";
+        return;
+    }
+
+    userBooks.forEach(book=>{
+
+        list.innerHTML += `
+        <div class="item">
+            <div>
+                <strong>${book.book}</strong><br>
+                <small>${book.author}</small>
+            </div>
+
+            <button
+            class="return-btn"
+            onclick="returnBook(${book.id})">
+            Return
+            </button>
+        </div>
+        `;
+    });
+}
+
+// Return Book
+function returnBook(id){
+
+    books =
+    books.filter(
+        book => book.id !== id
+    );
+
+    localStorage.setItem(
+        "issuedBooks",
+        JSON.stringify(books)
+    );
+
+    displayBooks();
+}
+
+// Logout
+function logout(){
+
+    localStorage.removeItem(
+        "loggedInUser"
+    );
+
+    alert(
+        "Logged out successfully!"
+    );
+
+    window.location.href=
+    "login.html";
+}
+
+displayBooks();
+
+</script>
+
+</body>
+</html>

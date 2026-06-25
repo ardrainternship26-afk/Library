@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIBRO-TECH | Librarian Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:260px;
+height:100vh;
+background:#0F172A;
+padding-top:20px;
+}
+
+.sidebar h2{
+text-align:center;
+color:white;
+margin-bottom:40px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:18px 25px;
+transition:.3s;
+}
+
+.sidebar ul li:hover{
+background:#1E3A8A;
+}
+
+.sidebar ul li a{
+text-decoration:none;
+color:white;
+font-size:17px;
+display:block;
+}
+
+/* MAIN */
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+/* HEADER */
+
+.header{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+margin-bottom:25px;
+}
+
+.header h1{
+color:#1E3A8A;
+}
+
+/* STATS */
+
+.stats{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.card{
+flex:1;
+min-width:220px;
+background:white;
+padding:25px;
+text-align:center;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+font-size:35px;
+color:#2563EB;
+margin-bottom:10px;
+}
+
+/* FORM */
+
+.form-section{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-section h2{
+color:#1E3A8A;
+margin-bottom:20px;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:15px;
+}
+
+button{
+background:#2563EB;
+color:white;
+padding:14px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+button:hover{
+background:#1D4ED8;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+margin-top:25px;
+border-collapse:collapse;
+background:white;
+overflow:hidden;
+}
+
+th{
+background:#2563EB;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.book-cover{
+width:60px;
+height:80px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.delete-btn{
+background:#dc2626;
+padding:8px 15px;
+border-radius:20px;
+}
+
+.delete-btn:hover{
+background:#b91c1c;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+color:#666;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>📚 LIBRO-TECH</h2>
+
+<ul>
+
+<li><a href="#">🏠 Dashboard</a></li>
+
+<li><a href="#">📖 Manage Books</a></li>
+
+<li><a href="#">👥 Users</a></li>
+
+<li><a href="#">📋 Issued Books</a></li>
+
+<li><a href="#">💰 Fine Reports</a></li>
+
+<li><a href="#">⚙ Settings</a></li>
+
+<li><a href="#">🚪 Logout</a></li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<div class="header">
+
+<h1>👨‍💼 Librarian Dashboard</h1>
+
+<p>
+Welcome back! Manage books, users and library records efficiently.
+</p>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="card">
+<h2>5000</h2>
+<p>📚 Total Books</p>
+</div>
+
+<div class="card">
+<h2>1250</h2>
+<p>👥 Active Users</p>
+</div>
+
+<div class="card">
+<h2>350</h2>
+<p>📖 Issued Books</p>
+</div>
+
+<div class="card">
+<h2>₹5000</h2>
+<p>💰 Fine Collection</p>
+</div>
+
+</div>
+
+<!-- ADD BOOK FORM -->
+
+<div class="form-section">
+
+<h2>📚 Add New Book</h2>
+
+<input
+type="text"
+id="bookName"
+placeholder="📘 Book Name">
+
+<input
+type="text"
+id="author"
+placeholder="✍ Author Name">
+
+<select id="category">
+
+<option value="">📂 Select Category</option>
+
+<option>Database</option>
+<option>Programming</option>
+<option>Artificial Intelligence</option>
+<option>Science</option>
+<option>History</option>
+<option>Mathematics</option>
+
+</select>
+
+<input
+type="text"
+id="isbn"
+placeholder="🔢 ISBN Number">
+
+<input
+type="number"
+id="year"
+placeholder="📅 Publication Year">
+
+<input
+type="number"
+id="copies"
+placeholder="📚 Number of Copies">
+
+<input
+type="text"
+id="image"
+placeholder="🖼 Book Cover Image URL">
+
+<button onclick="addBook()">
+➕ Add Book
+</button>
+
+<h2 style="margin-top:40px;">
+📖 Library Books
+</h2>
+
+<table id="bookTable">
+
+<tr>
+
+<th>Cover</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Category</th>
+<th>ISBN</th>
+<th>Year</th>
+<th>Copies</th>
+<th>Action</th>
+
+</tr>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>
+📚 LIBRO-TECH Library Management System
+</p>
+
+<p>
+Read Today • Lead Tomorrow • Grow Forever 🌸
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function addBook(){
+
+let bookName =
+document.getElementById("bookName").value;
+
+let author =
+document.getElementById("author").value;
+
+let category =
+document.getElementById("category").value;
+
+let isbn =
+document.getElementById("isbn").value;
+
+let year =
+document.getElementById("year").value;
+
+let copies =
+document.getElementById("copies").value;
+
+let image =
+document.getElementById("image").value;
+
+if(
+bookName==="" ||
+author==="" ||
+category==="" ||
+isbn==="" ||
+year==="" ||
+copies===""){
+
+alert("⚠ Please fill all fields");
+return;
+
+}
+
+let table =
+document.getElementById("bookTable");
+
+let row =
+table.insertRow();
+
+row.innerHTML = `
+
+<td>
+<img src="${image}" class="book-cover">
+</td>
+
+<td>${bookName}</td>
+
+<td>${author}</td>
+
+<td>${category}</td>
+
+<td>${isbn}</td>
+
+<td>${year}</td>
+
+<td>${copies}</td>
+
+<td>
+<button
+class="delete-btn"
+onclick="deleteBook(this)">
+🗑 Delete
+</button>
+</td>
+
+`;
+
+alert("🎉 Book Added Successfully!");
+
+document.getElementById("bookName").value="";
+document.getElementById("author").value="";
+document.getElementById("category").value="";
+document.getElementById("isbn").value="";
+document.getElementById("year").value="";
+document.getElementById("copies").value="";
+document.getElementById("image").value="";
+
+}
+
+function deleteBook(button){
+
+if(confirm("Are you sure you want to delete this book?")){
+
+button.parentElement.parentElement.remove();
+
+alert("🗑 Book Deleted Successfully");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
